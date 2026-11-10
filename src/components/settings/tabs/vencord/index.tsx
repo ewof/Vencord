@@ -41,6 +41,7 @@ import { React, useMemo, UserStore } from "@webpack/common";
 import { DonateButtonComponent, isDonor } from "./DonateButton";
 import { MacOSVibrancySettings } from "./MacVibrancySettings";
 import { NotificationSection } from "./NotificationSettings";
+import { openPlayground } from "./playground";
 import { WindowsMaterialSettings } from "./WindowsMaterialSettings";
 
 const DEFAULT_DONATE_IMAGE = "https://cdn.discordapp.com/emojis/1026533090627174460.png";
@@ -189,7 +190,7 @@ function VencordSettings() {
             )}
 
             <section>
-                <Heading>Quick Actions</Heading>
+                <Heading className={Margins.bottom8}>Quick Actions</Heading>
 
                 <QuickActionCard>
                     <QuickAction
@@ -221,13 +222,18 @@ function VencordSettings() {
                         text="View Source Code"
                         action={() => VencordNative.native.openExternal("https://github.com/" + gitRemote)}
                     />
+                    {IS_DEV && <QuickAction
+                        Icon={PaintbrushIcon}
+                        text="Open Component Playground"
+                        action={() => openPlayground()}
+                    />}
                 </QuickActionCard>
             </section>
 
             <Divider />
 
             <section className={Margins.top16}>
-                <Heading>Settings</Heading>
+                <Heading className={Margins.bottom8}>Settings</Heading>
                 <Paragraph className={Margins.bottom20} style={{ color: "var(--text-muted)" }}>
                     Hint: You can change the position of this settings section in the{" "}
                     <a onClick={() => openPluginModal(SettingsPlugin)}>
